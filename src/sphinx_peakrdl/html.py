@@ -39,7 +39,8 @@ def write_html_callback(app: "Sphinx") -> None:
             DS.root_node,
             os.path.join(app.builder.outdir, HTML_ROOT),
             title=title,
-            home_url=app.builder.get_relative_uri(HTML_INDEX, app.config.root_doc)
+            home_url=app.builder.get_relative_uri(HTML_INDEX, app.config.root_doc),
+            jobs=app.config.peakrdl_html_jobs,
         )
 
     return []
