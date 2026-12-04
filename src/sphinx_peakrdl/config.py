@@ -29,6 +29,8 @@ def setup_config(app: "Sphinx") -> None:
     app.add_config_value("peakrdl_html_enable", True, "env", [bool])
     app.add_config_value("peakrdl_html_title", None, "env", [str])
     app.add_config_value("peakrdl_html_extra_doc_properties", [], "env", [list])
+    # Only affects export speed, so changing it does not trigger a rebuild
+    app.add_config_value("peakrdl_html_jobs", 1, "", [int])
 
     # Inline doc settings
     app.add_config_value("peakrdl_doc_wrap_section", True, "env", [bool])

@@ -120,6 +120,17 @@ PeakRDL-HTML output settings
     the node's description. Use this to bring forward user-defined properties,
     or other built-in properties in your documentation.
 
+.. confval:: peakrdl_html_jobs
+    :type: :code-py:`int`
+    :default: :code-py:`1`
+
+    Maximum number of worker processes used to write the PeakRDL-HTML output.
+    ``1`` writes it serially, and ``0`` uses all available CPUs. Each worker
+    needs extra memory, and ``4`` captures most of the speedup.
+
+    This is separate from Sphinx's own ``-j`` option, which does not
+    parallelize the PeakRDL-HTML export.
+
 
 
 Inline docnode/doctree settings
